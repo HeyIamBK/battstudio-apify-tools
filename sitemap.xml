@@ -5,4 +5,34 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/docs-to-markdown-for-rag-ingestion/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/check-if-chatgpt-mentions-your-brand/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/monitor-brand-mentions-on-bluesky/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/hn-who-is-hiring-job-feed/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/check-china-supplier-before-deposit/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heyiambk.github.io/battstudio-apify-tools/factory-vs-trading-company/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

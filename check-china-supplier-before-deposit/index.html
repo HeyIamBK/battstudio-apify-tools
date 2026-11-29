@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a China Supplier Before a Deposit | BATTStudio</title>
+  <meta name="description" content="BATTStudio desk-checks a public Alibaba, 1688 or Made-in-China listing and sends a PDF in 24 hours. US$39. Information, not a guarantee, not legal advice.">
+  <meta name="keywords" content="check a China supplier before a deposit, Alibaba supplier check, China supplier report">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/check-china-supplier-before-deposit/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Standard and Express?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard is US$39, with a PDF within 24 hours. Express is US$48, with a PDF within 12 hours. There is no separate Express add-on, so Express is the US$48 suggested price on the same Gumroad product. Pay US$39 for Standard, or enter US$48 at checkout for Express."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What link do I paste?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A public Alibaba, 1688, or Made-in-China supplier link, in the Gumroad order note at checkout."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a guarantee or legal advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is information, not a guarantee, not legal advice. It is not a substitute for an official registry extract, a factory audit, or a lawyer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I get immediately after payment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A short read-me and a free sample PDF. The custom report is added to the same Gumroad library, or emailed to the order address, within the 24-hour or 12-hour window you paid for."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you use paid databases?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. No paid data sources are used in this product. Anything that cannot be confirmed from free public sources is marked unknown."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Check a China supplier before an Alibaba deposit</h1>
+    <p class="lede">Before you send a deposit to a supplier on Alibaba, 1688, or Made-in-China, it is worth knowing what a free public check can already show: the legal name on the listing, whether a unified social credit code appears, what verification badges actually say, whether Chinese-language complaint or news results name that company, and whether the storefront looks more like <a href="../factory-vs-trading-company/">a factory or a trading company</a>.</p>
+    <p>
+      <a class="cta" href="https://heyiambk.gumroad.com/l/supplier-truth">Order Supplier Truth on Gumroad</a>
+      <a class="cta-secondary" href="../samples/supplier-truth-report-sample.pdf">View the free sample PDF</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>US$39 Standard</strong> on Gumroad, with a PDF within 24 hours. Express is US$48, with a PDF within 12 hours. Information, not a guarantee, not legal advice. See the <a href="https://heyiambk.gumroad.com/l/supplier-truth">Gumroad</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p>A marketplace page can be incomplete, out of date, or easy to misread. A famous brand in a company name is not the same thing as buying from that listed group. Years of "export experience" are not the same as years on the platform. A badge in a site footer is not the same as a supplier-specific assurance.</p>
+    <p><a href="https://heyiambk.gumroad.com/l/supplier-truth">Supplier Truth</a> is a BATTStudio desk-check. You paste a public supplier link. BATTStudio reads free public sources and sends you a plain-English PDF. No paid data sources are used.</p>
+    <p class="disclaimer">This is information, not a guarantee, not legal advice. It is compiled from free public web sources. It is not a guarantee of a supplier's honesty, product quality, delivery, or ability to perform a contract. It is not legal, financial, or professional due-diligence advice, and it is not a substitute for an official registry extract, a factory audit, or a lawyer. Facts can be wrong, out of date, or incomplete. Anything that cannot be confirmed is marked unknown.</p>
+    <h2>What the report covers</h2>
+    <p>The report is a fixed format:</p>
+    <ol>
+      <li>A listing snapshot: what the public page says about the company, scale, certificates, and verification, recorded as page text, not as an independent audit.</li>
+      <li>Business-registration signals: the company name in Chinese, the unified social credit code if it is shown, years on the platform, verification badges, and factory versus trading-company signals.</li>
+      <li>Chinese-language complaint and news results for the legal name, with brand-level stories kept separate from findings about the exact entity.</li>
+      <li>A red-flag checklist. A checked caution is a reason to ask more questions, not a finding that the seller is illegitimate.</li>
+      <li>Five questions to ask before you pay a deposit, written against what this check could and could not confirm.</li>
+    </ol>
+    <p>A free sample report, on a public brand listing, is available so you can see the format before you buy: <a href="../samples/supplier-truth-report-sample.pdf">https://heyiambk.github.io/battstudio-apify-tools/samples/supplier-truth-report-sample.pdf</a></p>
+    <p>The sample is a useful illustration of a common trap. A storefront can use a well-known brand in its name while being a different legal person from the listed group, with a different credit code. Official registry look-ups can also be incomplete in a free check, for example when the official GSXT site is captcha gated. Those gaps are marked unknown rather than filled in.</p>
+    <h2>How to order and what it costs</h2>
+    <p>Buy <a href="https://heyiambk.gumroad.com/l/supplier-truth">Supplier Truth</a> on Gumroad. Paste a public Alibaba, 1688, or Made-in-China supplier link in the Gumroad order note at checkout.</p>
+    <p>Standard is US$39, with a PDF within 24 hours. Express is US$48, with a PDF within 12 hours. The checkout does not have a separate Express add-on, so Express is the US$48 suggested price on this same product. Pay US$39 for Standard, or enter US$48 at checkout for Express.</p>
+    <p>Immediately after purchase you get a short read-me and a free sample PDF. Your custom report is then added to the same Gumroad library, or emailed to the order address, within the delivery window.</p>
+    <p>The report can help you decide which questions to ask, and whether you still need an official registry extract, a factory inspection, or a lawyer, before any money leaves. It does not replace those steps.</p>
+    <p>Order Supplier Truth on Gumroad: <a href="https://heyiambk.gumroad.com/l/supplier-truth">https://heyiambk.gumroad.com/l/supplier-truth</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>What is the difference between Standard and Express?</summary>
+      <p>Standard is US$39, with a PDF within 24 hours. Express is US$48, with a PDF within 12 hours. There is no separate Express add-on, so Express is the US$48 suggested price on the same Gumroad product. Pay US$39 for Standard, or enter US$48 at checkout for Express.</p>
+    </details>
+    <details>
+      <summary>What link do I paste?</summary>
+      <p>A public Alibaba, 1688, or Made-in-China supplier link, in the Gumroad order note at checkout.</p>
+    </details>
+    <details>
+      <summary>Is this a guarantee or legal advice?</summary>
+      <p>No. This is information, not a guarantee, not legal advice. It is not a substitute for an official registry extract, a factory audit, or a lawyer.</p>
+    </details>
+    <details>
+      <summary>What do I get immediately after payment?</summary>
+      <p>A short read-me and a free sample PDF. The custom report is added to the same Gumroad library, or emailed to the order address, within the 24-hour or 12-hour window you paid for.</p>
+    </details>
+    <details>
+      <summary>Do you use paid databases?</summary>
+      <p>No. No paid data sources are used in this product. Anything that cannot be confirmed from free public sources is marked unknown.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../factory-vs-trading-company/">Factory vs Trading Company: How to Tell</a> — A public-signal checklist for telling a factory from a trading company before a deposit.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://heyiambk.gumroad.com/l/supplier-truth">Order Supplier Truth on Gumroad</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on Gumroad at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HN Who Is Hiring as a Job Feed | BATTStudio</title>
+  <meta name="description" content="Turn Hacker News Who is hiring threads into job rows: company, role, remote, salary, stack and apply links. Filter and export. $0.0015 per job.">
+  <meta name="keywords" content="Hacker News Who is Hiring, HN jobs scraper, Who is hiring thread">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/hn-who-is-hiring-job-feed/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this scraping Hacker News pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Data comes from the official Hacker News Algolia API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate are the fields?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Posts are free text, so fields are parsed from the usual header with rules. Most posts parse cleanly; check unusual ones against the hnUrl. The full cleaned text is included when Include full post text is on."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get older months?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Set Months up to 12, or one specific month such as 2026-10."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are filled roles included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By default, posts edited to say the role is filled or closed are skipped. Turn off Skip closed posts to keep them, flagged with closed: true."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this as a sales outreach list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The feed is for reading public hiring posts and applying through the links in those posts. Email addresses are already removed. Do not use the rows to send unsolicited bulk mail. Follow Hacker News norms if you contact a company."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Use the HN Who Is Hiring thread as a job feed</h1>
+    <p class="lede">On the first weekday of each month, Hacker News posts an "Ask HN: Who is hiring?" thread, and companies add jobs as comments. The thread is useful, and it is also a long scroll of free text. The <a href="https://apify.com/heyiambk/hn-who-is-hiring">Hacker News Jobs Scraper</a> is a BATTStudio Actor on the Apify Store that turns those comments into structured job rows you can filter and export.</p>
+    <p>
+      <a class="cta" href="https://apify.com/heyiambk/hn-who-is-hiring">Run the Hacker News Jobs Scraper on the Apify Store</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>$0.0015 per job</strong> on the Apify Store. Filtered-out posts are not charged. The Store also lists a $0.00005 Actor Start event. See the <a href="https://apify.com/heyiambk/hn-who-is-hiring">Apify Store</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p>The data comes from the official Hacker News Algolia API, not from scraping HN pages. Email addresses are removed from the text, and commenter usernames are not included. Apply links from the post are kept.</p>
+    <p>This is a job feed for reading, filtering, and applying through the links a company posted. It is not a license to send unsolicited bulk mail. HN threads have a culture of direct, specific applications. If you contact a company, use the apply URLs in the post and follow the thread's norms.</p>
+    <h2>What each row contains</h2>
+    <p>For each job post the Actor records the company, plus a YC batch when one is given; the roles listed in the post; work mode (remote, hybrid, onsite, or a mix); locations as written; employment type when it is stated (full-time, part-time, contract, intern); salary text when it is posted; visa sponsorship as true, false, or null when it is not stated; a tech stack detected in the post; apply URLs; whether the post was later edited to say the role is filled; the HN URL of the post and of the thread; the month; and, if you ask for it, the cleaned post text.</p>
+    <p>Posts are free text, so fields are parsed from the usual Company, Role, and Location header with rules. Most posts parse cleanly. Check unusual ones against the <code>hnUrl</code>. Roles that are only described in the body may come back as an empty list; the full text is there for those when you include it.</p>
+    <h2>How to run it</h2>
+    <p>Choose how many months to parse, newest first (1 is the current thread, up to 12), or set one specific month such as 2026-11. Optionally add keywords (for example python, rust, or "machine learning"), turn on Remote only, or add locations such as Europe or London. Skip closed posts is on by default; turn that off if you want filled roles kept and flagged.</p>
+    <p>Click Start and download the rows as CSV, Excel, or JSON. The thread is posted on the first weekday of the month and fills up over the following days, so a schedule on the 3rd, and optionally again mid-month, will catch late posts. You can also send a succeeded run to a sheet, a webhook, or Slack. Keep any sheet that contains an API token private.</p>
+    <p>Job seekers can filter for a stack and a work mode instead of scrolling hundreds of comments. Researchers can compare stacks, remote share, and salary text month by month, up to 12 months back. Recruiters can see which companies posted in a given month. In every case, treat each row as a public job post, and go back to the HN thread when a field looks odd.</p>
+    <h2>Pricing</h2>
+    <p>You pay US$0.0015 per job row (US$1.50 per 1,000 jobs). Filtered-out posts are not charged. The Store also lists an Actor Start event of US$0.00005 per run (one event per GB of memory, minimum one event).</p>
+    <p>The listing estimates a typical month at about 200 to 400 posts, so a full month is about US$0.30 to US$0.60. A remote Python filter is usually a few dozen rows, well under US$0.10. A 12-month pull for trend research is estimated at about 3,000 to 5,000 rows, or about US$4.50 to US$7.50, plus the start fee.</p>
+    <p>Set Max jobs or a max cost per run if you want a cap. The Actor stops before it goes over.</p>
+    <p>Run the Hacker News Jobs Scraper on the Apify Store: <a href="https://apify.com/heyiambk/hn-who-is-hiring">https://apify.com/heyiambk/hn-who-is-hiring</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Is this scraping Hacker News pages?</summary>
+      <p>No. Data comes from the official Hacker News Algolia API.</p>
+    </details>
+    <details>
+      <summary>How accurate are the fields?</summary>
+      <p>Posts are free text, so fields are parsed from the usual header with rules. Most posts parse cleanly; check unusual ones against the <code>hnUrl</code>. The full cleaned text is included when Include full post text is on.</p>
+    </details>
+    <details>
+      <summary>Can I get older months?</summary>
+      <p>Yes. Set Months up to 12, or one specific month such as 2026-10.</p>
+    </details>
+    <details>
+      <summary>Are filled roles included?</summary>
+      <p>By default, posts edited to say the role is filled or closed are skipped. Turn off Skip closed posts to keep them, flagged with <code>closed: true</code>.</p>
+    </details>
+    <details>
+      <summary>Can I use this as a sales outreach list?</summary>
+      <p>The feed is for reading public hiring posts and applying through the links in those posts. Email addresses are already removed. Do not use the rows to send unsolicited bulk mail. Follow Hacker News norms if you contact a company.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../check-if-chatgpt-mentions-your-brand/">Check if ChatGPT Mentions Your Brand</a> — Sample whether major answer engines mention a brand for a given prompt.</li>
+      <li><a href="../monitor-brand-mentions-on-bluesky/">Monitor Brand Mentions on Bluesky</a> — Search public Bluesky posts and monitor new mentions on a schedule.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://apify.com/heyiambk/hn-who-is-hiring">Run the Hacker News Jobs Scraper on the Apify Store</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on the Apify Store at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>

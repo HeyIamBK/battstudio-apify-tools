@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs Site to Markdown for RAG Ingestion | BATTStudio</title>
+  <meta name="description" content="Docs to Markdown for RAG: sitemap and in-scope crawl, strips nav, chunks and llms.txt on by default. $0.001 a page; failed pages free. No start fee.">
+  <meta name="keywords" content="docs site to markdown for RAG, RAG ingestion markdown, documentation to markdown for LLM">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/docs-to-markdown-for-rag-ingestion/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this work on any website?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is built for documentation and help-centre pages that return HTML over HTTP. It is not a general JavaScript browser crawler, and it does not log in."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will it crawl the whole domain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not by default. It stays on the same host and under the start URL's path prefix, so a start URL of https://docs.example.com/guide/ will not follow links into /blog/. You can add several start URLs in one run. The maxPages cap applies to the whole run, and each start URL keeps its own host and path scope."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I keep a first run cheap?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set Max pages to 3 (the prefill) or even 1, check the Markdown, then raise the cap. Failed, empty, and blocked pages are not charged."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are RAG chunks and llms.txt extra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both are on by default, at no extra charge. Turn them off only if you have a reason to. For a single file you can attach to a chat, download llms-full.txt from the key-value store."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an API key, and is there a start fee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No API key is required. The live Store pricing lists only the Page event at US$0.001. There is no Actor Start event on this Actor. The Store listing states that you are not charged for Apify platform usage here."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Convert a docs site to Markdown for RAG ingestion</h1>
+    <p class="lede">Feeding a documentation site into a RAG index usually starts with messy HTML. The article is in the page, and so are the sidebar, the footer, and a lot of repeated chrome. If you embed the raw page, the model will retrieve navigation text as often as it retrieves the answer you wanted.</p>
+    <p>
+      <a class="cta" href="https://apify.com/heyiambk/docs-to-markdown">Run Docs to Markdown on the Apify Store</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>$0.001 per converted page</strong> on the Apify Store. That is the only event the live Store pricing lists for this Actor. Failed, blocked, empty, out-of-scope and duplicate pages are free. There is no Actor Start event. See the <a href="https://apify.com/heyiambk/docs-to-markdown">Apify Store</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p><a href="https://apify.com/heyiambk/docs-to-markdown">Docs to Markdown</a> is a BATTStudio Actor on the Apify Store. You give it a documentation URL. It crawls the site through <code>sitemap.xml</code> and in-scope links, keeps the article body, and returns GitHub-flavoured Markdown with the navigation, footer, and other chrome removed. The crawl is HTTP only. It does not run a browser, and it does not need an API key.</p>
+    <p>It is built for documentation and help-centre pages that return HTML over HTTP, including common static generators such as Docusaurus, MkDocs, Sphinx, GitBook, and Mintlify. Sites that render their content only in the browser will often come back thin or empty.</p>
+    <h2>How the crawl works</h2>
+    <p>Paste one or more documentation start URLs. By default the Actor reads <code>sitemap.xml</code> and sitemap indexes first, then follows in-scope links if it still needs more pages. The crawl stays on the same host and, by default, under the start URL's path prefix, so a start at <code>https://docs.example.com/guide/</code> does not follow links into <code>/blog/</code>. It respects <code>robots.txt</code> by default.</p>
+    <p>You can set a CSS selector for the article body. If you do not, the Actor tries common docs containers such as <code>article</code>, <code>main</code>, and <code>.theme-doc-markdown</code>.</p>
+    <p>Each converted page becomes one dataset row with the final URL after redirects, the page title, an outline of <code>h1</code> to <code>h4</code> headings, the Markdown, a word count, and a SHA-256 content hash. The hash is used to skip duplicate articles in the same run, and those skipped pages are not charged.</p>
+    <p>RAG chunks and <code>llms.txt</code> are on by default, at no extra charge. Chunks are paragraph splits with a heading path, defaulting to 2,000 characters, ready to embed. The run also writes an <code>llms.txt</code> index and an <code>llms-full.txt</code> bundle (every page's Markdown in one file, each under a title and a Source line) to the key-value store.</p>
+    <p>To try it, paste a docs URL, leave Max pages at 3 (the prefill), and keep Stay under the start path, Use <code>sitemap.xml</code>, and Respect <code>robots.txt</code> on. Download the dataset as JSON, CSV, or Excel, or fetch the two llms files from the key-value store. Raise Max pages when the Markdown looks right.</p>
+    <h2>What the output is for</h2>
+    <p>Load the Markdown, or the heading-path chunks, into LangChain, LlamaIndex, or another vector store. Give an agent a current copy of a vendor's documentation. Host or attach <code>llms.txt</code> and <code>llms-full.txt</code> to a chat. Keep a dated Markdown snapshot for review or offline work. You can also schedule a daily or weekly run and add a webhook for a succeeded run, then fetch the dataset from the Apify API and the llms files from the run's key-value store.</p>
+    <h2>Pricing</h2>
+    <p>The live Store pricing lists one event: US$0.001 per page successfully converted to Markdown (US$1 per 1,000 pages). Failed, blocked, empty, out-of-scope, and duplicate pages are free. <code>llms.txt</code> and <code>llms-full.txt</code> are free. There is no Actor Start event, and the Store listing states that you are not charged for Apify platform usage on this Actor. There is no AI model charge and no API key to add.</p>
+    <p>At that rate, a 3-page test costs US$0.003, a 50-page guide costs US$0.05, and a 300-page docs site costs US$0.30 for one crawl. A weekly refresh of 300 pages is about US$1.20 a month, if every page is converted again. Set a max cost per run if you want a hard cap. The Actor stops when the charge limit is reached.</p>
+    <h2>Limits</h2>
+    <p>This Actor is not a general website crawler, and it does not log in. Linked PDFs, Word files, and pages behind a login are skipped or come back as free error rows. JavaScript-only pages will likely return little or no text and are not charged. If a site blocks datacenter IPs, that page fails and stays free. Only turn off <code>robots.txt</code> on sites you own or have permission to crawl.</p>
+    <p>This is a conversion tool. It does not rank pages, and it does not promise that every docs site will convert cleanly.</p>
+    <p>Run Docs to Markdown on the Apify Store: <a href="https://apify.com/heyiambk/docs-to-markdown">https://apify.com/heyiambk/docs-to-markdown</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Does this work on any website?</summary>
+      <p>No. It is built for documentation and help-centre pages that return HTML over HTTP. It is not a general JavaScript browser crawler, and it does not log in.</p>
+    </details>
+    <details>
+      <summary>Will it crawl the whole domain?</summary>
+      <p>Not by default. It stays on the same host and under the start URL's path prefix, so a start URL of <code>https://docs.example.com/guide/</code> will not follow links into <code>/blog/</code>. You can add several start URLs in one run. The <code>maxPages</code> cap applies to the whole run, and each start URL keeps its own host and path scope.</p>
+    </details>
+    <details>
+      <summary>How do I keep a first run cheap?</summary>
+      <p>Set Max pages to 3 (the prefill) or even 1, check the Markdown, then raise the cap. Failed, empty, and blocked pages are not charged.</p>
+    </details>
+    <details>
+      <summary>Are RAG chunks and llms.txt extra?</summary>
+      <p>No. Both are on by default, at no extra charge. Turn them off only if you have a reason to. For a single file you can attach to a chat, download <code>llms-full.txt</code> from the key-value store.</p>
+    </details>
+    <details>
+      <summary>Do I need an API key, and is there a start fee?</summary>
+      <p>No API key is required. The live Store pricing lists only the Page event at US$0.001. There is no Actor Start event on this Actor. The Store listing states that you are not charged for Apify platform usage here.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../check-if-chatgpt-mentions-your-brand/">Check if ChatGPT Mentions Your Brand</a> — Sample whether ChatGPT, Perplexity, Gemini, or Claude mention a brand in an answer.</li>
+      <li><a href="../monitor-brand-mentions-on-bluesky/">Monitor Brand Mentions on Bluesky</a> — Search and watch public Bluesky posts by keyword, hashtag, or account.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://apify.com/heyiambk/docs-to-markdown">Run Docs to Markdown on the Apify Store</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on the Apify Store at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>

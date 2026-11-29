@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check if ChatGPT Mentions Your Brand | BATTStudio</title>
+  <meta name="description" content="Sample whether ChatGPT, Perplexity, Gemini and Claude mention your brand. Position, citations and competitors. Answers vary. $0.04 a check.">
+  <meta name="keywords" content="check if ChatGPT mentions your brand, Perplexity brand mentions, AI answer visibility">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/check-if-chatgpt-mentions-your-brand/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this the same as asking ChatGPT in the app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Actor uses model APIs with web search turned on, which is close to the consumer apps but not identical. The apps can also personalize answers. Treat the results as a repeatable sample."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do results change between runs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI answers are not deterministic. Use up to 3 samples per prompt and compare mention rates over several runs instead of single answers. The result is a sample taken at one time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will this raise my rankings, traffic, leads, or sales?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Actor measures a sample of answers and returns the rows. It does not promise rankings, traffic, leads, sales, or income."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an OpenRouter or OpenAI key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AI costs are included in the US$0.04 price. If you have an OpenRouter key you can add it and pay US$0.01 per check plus your own OpenRouter usage. On the Apify free plan a key is needed for more than 3 checks per run."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does \"mentioned\" mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your brand name or an alias you entered appeared as a whole word in that one answer, or the name-listing pass put it in the \"Named in answer\" column. Your site is counted separately, as a citation, when a URL on one of your domains appears in the engine's sources."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Check if ChatGPT or Perplexity mentions your brand</h1>
+    <p class="lede">When a buyer types a question such as "best CRM for a 10-person agency" into ChatGPT, Perplexity, Gemini, or Claude, the answer may name your brand, a competitor, or neither. The <a href="https://apify.com/heyiambk/ai-answer-visibility">AI Visibility Checker</a> is a BATTStudio Actor on the Apify Store that asks those engines the questions you supply and records what came back in that run.</p>
+    <p>
+      <a class="cta" href="https://apify.com/heyiambk/ai-answer-visibility">Run the AI Visibility Checker on the Apify Store</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>$0.04 per answer check</strong> on the Apify Store, including the AI cost, or $0.01 if you add your own OpenRouter key. Failed or empty answers are free. The Store also lists a $0.00005 Actor Start event. See the <a href="https://apify.com/heyiambk/ai-answer-visibility">Apify Store</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p>Results are a sample taken at one time. AI answers vary from run to run, and they can differ from what you see in a logged-in consumer app. The Actor does not promise rankings, traffic, leads, sales, or income.</p>
+    <h2>What a check records</h2>
+    <p>For each prompt and each engine, you get whether your brand was mentioned and its position among the names in the answer; whether your own site was cited; which of your listed competitors appeared; every URL the engine cited; and the entities named in the answer. A SUMMARY record in the key-value store holds a share-of-voice snapshot per engine: mention rate, own-site citation rate, average position, and competitor mention rates.</p>
+    <p>Mentions are detected by whole-word matching on your brand, aliases, and competitors, plus a small model that lists brand and product names for the "Named in answer" column. "Coda" does not match "Codacy". Check edge cases in the stored answer text.</p>
+    <h2>Which engines it asks</h2>
+    <p>The live listing currently uses these models, reached through OpenRouter APIs, not through logged-in apps:</p>
+    <ul>
+      <li>Perplexity Sonar, always web-grounded</li>
+      <li>ChatGPT-class: OpenAI GPT-4.1 mini with web search (you can switch web search off)</li>
+      <li>Gemini 2.5 Flash with web search (you can switch it off)</li>
+      <li>Claude Haiku 4.5 with web search (you can switch it off)</li>
+    </ul>
+    <p>API answers are close to what the apps show, and they can still differ. The apps can also personalize answers. Use up to 3 samples per prompt if you want to smooth a single fluky reply, and compare mention rates over several runs rather than one answer.</p>
+    <h2>How to run a check</h2>
+    <p>Enter your brand name, any other spellings in Other names, and your domains. Add the prompts a buyer would type, not the way you describe yourself. Add the competitors you want counted. Pick the engines, optionally set a country, and start the run. Try Dry run first to see the output format for free. If you leave the input empty, the run finishes with free demo rows for an example brand, so you can inspect the shape of the data without being charged.</p>
+    <p>Download the dataset as JSON, CSV, or Excel, or open the SUMMARY record. For a trend, schedule the same prompt set (for example weekly) and export the rows to a sheet. Keep any sheet that contains an API token private.</p>
+    <h2>Pricing</h2>
+    <p>You pay per answer checked. Failed or empty answers are free, and demo rows are free.</p>
+    <p>An answer check is US$0.04, and that price includes the AI cost. If you add your own OpenRouter key, the check is US$0.01 and you pay OpenRouter for the model usage. The Store also lists an Actor Start event of US$0.00005 per run (one event per GB of memory, minimum one event).</p>
+    <p>Examples from the listing: 1 prompt on 1 engine is US$0.04. 10 prompts on 2 engines, one sample each, is 20 checks, or US$0.80. 25 prompts on 2 engines, run about four times a month, is 200 checks, or about US$8 a month, plus the start fee on each run. 10 prompts on all four engines with 3 samples is 120 checks, or US$4.80.</p>
+    <p>On the Apify free plan, runs are limited to 3 checks unless you add your own OpenRouter key. Set a max cost per run if you want a hard cap. The Actor stops before it goes over.</p>
+    <p>The report describes that sample. Ask the same question twice, or in another tool, and you can get a different answer. It is not a ranking, and it is not a complete picture of every AI product.</p>
+    <p>Run the AI Visibility Checker on the Apify Store: <a href="https://apify.com/heyiambk/ai-answer-visibility">https://apify.com/heyiambk/ai-answer-visibility</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Is this the same as asking ChatGPT in the app?</summary>
+      <p>No. The Actor uses model APIs with web search turned on, which is close to the consumer apps but not identical. The apps can also personalize answers. Treat the results as a repeatable sample.</p>
+    </details>
+    <details>
+      <summary>Why do results change between runs?</summary>
+      <p>AI answers are not deterministic. Use up to 3 samples per prompt and compare mention rates over several runs instead of single answers. The result is a sample taken at one time.</p>
+    </details>
+    <details>
+      <summary>Will this raise my rankings, traffic, leads, or sales?</summary>
+      <p>No. The Actor measures a sample of answers and returns the rows. It does not promise rankings, traffic, leads, sales, or income.</p>
+    </details>
+    <details>
+      <summary>Do I need an OpenRouter or OpenAI key?</summary>
+      <p>No. AI costs are included in the US$0.04 price. If you have an OpenRouter key you can add it and pay US$0.01 per check plus your own OpenRouter usage. On the Apify free plan a key is needed for more than 3 checks per run.</p>
+    </details>
+    <details>
+      <summary>What does "mentioned" mean?</summary>
+      <p>Your brand name or an alias you entered appeared as a whole word in that one answer, or the name-listing pass put it in the "Named in answer" column. Your site is counted separately, as a citation, when a URL on one of your domains appears in the engine's sources.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../monitor-brand-mentions-on-bluesky/">Monitor Brand Mentions on Bluesky</a> — Watch public Bluesky posts for brand or product mentions, with no login.</li>
+      <li><a href="../docs-to-markdown-for-rag-ingestion/">Docs Site to Markdown for RAG Ingestion</a> — Turn a docs site into clean Markdown, chunks, and llms.txt for RAG work.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://apify.com/heyiambk/ai-answer-visibility">Run the AI Visibility Checker on the Apify Store</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on the Apify Store at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>

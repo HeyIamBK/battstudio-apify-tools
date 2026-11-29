@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Brand Mentions on Bluesky | BATTStudio</title>
+  <meta name="description" content="Search Bluesky posts by keyword, hashtag or account and monitor new brand mentions on a schedule. No login. $0.001 per post, plus a $0.00005 start fee.">
+  <meta name="keywords" content="monitor brand mentions on Bluesky, Bluesky mention monitor, Bluesky post scraper">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/monitor-brand-mentions-on-bluesky/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a Bluesky account or app password?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Actor reads public posts through Bluesky's public API. Nothing is posted and no login is used."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Monitor mode avoid duplicates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It remembers the posts earlier runs returned, per monitor name, and outputs only posts it has not seen. Use a different monitor name for each separate watch list. Posts already seen are not charged again."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get older posts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Results come from Bluesky's search index, so very old or deleted posts may be missing. Use Sort: Top for popular posts and Latest for recent ones. A Since value (an ISO date or a window such as 7d) limits the search to posts after that time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "US$0.001 per post returned, plus an Actor Start event of US$0.00005 per run (one event per GB of memory, minimum one event). Set max posts per term and max cost per run if you want a cap."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it collect personal data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only what is in public posts, plus the author's handle and display name. It does not collect follower lists, profile details, or private data. Use the export in line with Bluesky's terms and the privacy laws that apply to you."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Monitor brand mentions on Bluesky</h1>
+    <p class="lede">Bluesky posts are public, and the network has an open API, so you can watch a keyword, a hashtag, or a domain without logging in. The <a href="https://apify.com/heyiambk/bluesky-search-monitor">Bluesky Scraper &amp; Mention Monitor</a> is a BATTStudio Actor on the Apify Store that searches those public posts and, if you turn on Monitor mode, returns only mentions it has not seen before.</p>
+    <p>
+      <a class="cta" href="https://apify.com/heyiambk/bluesky-search-monitor">Run the Bluesky Scraper &amp; Mention Monitor on the Apify Store</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>$0.001 per post</strong> on the Apify Store, plus a $0.00005 Actor Start event per run. No login. See the <a href="https://apify.com/heyiambk/bluesky-search-monitor">Apify Store</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p>It does not post anything, and it does not use a Bluesky account or app password. It reads public posts through Bluesky's public API: no cookies and no browser.</p>
+    <h2>What you get for each post</h2>
+    <p>Each row includes the post URL, text, created time, and language; the account handle and display name; likes, reposts, replies, and quotes; hashtags and links in the post (including link cards); whether the post is a reply or has images; and which search term or account matched it.</p>
+    <p>Only public posts are returned. The Actor does not collect follower lists, profile details beyond handle and display name, or private data. Use the data in line with Bluesky's terms and the privacy laws that apply to you.</p>
+    <h2>Search and monitor</h2>
+    <p>Add brand names, product names, and hashtags as search terms. Quoted phrases and Bluesky search syntax work, including <code>from:handle</code>, <code>mentions:handle</code>, <code>domain:example.com</code>, and <code>lang:en</code>. You can also set a language code and a time window, either an ISO date such as 2026-11-01 or a relative window like 24h or 7d. Optionally add public accounts to follow. Sort by Latest for recent posts or Top for popular ones.</p>
+    <p>Results come from Bluesky's search index, so very old or deleted posts may be missing.</p>
+    <p>To watch new mentions, turn on Monitor mode (only new posts) and give the monitor a name. Use a different name for each separate watch list. Click Start once, then add a schedule in Apify Console (hourly or daily are both common). Each later run remembers the posts earlier runs returned, for that monitor name, and outputs only posts it has not seen. Posts already seen are not returned or charged again.</p>
+    <p>You can export to JSON, CSV, or Excel, send rows to Google Sheets, fire a webhook when a run succeeds, or get a Slack message with a link to the new posts. If you pull results into a sheet with an API token in the URL, keep that sheet private.</p>
+    <h2>Pricing</h2>
+    <p>You pay US$0.001 per post returned (US$1 per 1,000 posts). The Store also lists an Actor Start event of US$0.00005 per run (one event per GB of memory, minimum one event).</p>
+    <p>Examples from the listing: a one-off search of 3 keywords times 100 posts is 300 posts, or US$0.30. A topic research run of 5 hashtags times 1,000 posts is 5,000 posts, or US$5.00. If a daily brand monitor sees about 50 new posts a day, that is about 1,500 posts a month, or about US$1.50 a month, plus the start fee on each run.</p>
+    <p>Set a max cost per run and a max posts per term if you want a cap. The Actor stops before it goes over.</p>
+    <p>Run the Bluesky Scraper &amp; Mention Monitor on the Apify Store: <a href="https://apify.com/heyiambk/bluesky-search-monitor">https://apify.com/heyiambk/bluesky-search-monitor</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Do I need a Bluesky account or app password?</summary>
+      <p>No. The Actor reads public posts through Bluesky's public API. Nothing is posted and no login is used.</p>
+    </details>
+    <details>
+      <summary>How does Monitor mode avoid duplicates?</summary>
+      <p>It remembers the posts earlier runs returned, per monitor name, and outputs only posts it has not seen. Use a different monitor name for each separate watch list. Posts already seen are not charged again.</p>
+    </details>
+    <details>
+      <summary>Can I get older posts?</summary>
+      <p>Results come from Bluesky's search index, so very old or deleted posts may be missing. Use Sort: Top for popular posts and Latest for recent ones. A Since value (an ISO date or a window such as 7d) limits the search to posts after that time.</p>
+    </details>
+    <details>
+      <summary>How much does it cost?</summary>
+      <p>US$0.001 per post returned, plus an Actor Start event of US$0.00005 per run (one event per GB of memory, minimum one event). Set max posts per term and max cost per run if you want a cap.</p>
+    </details>
+    <details>
+      <summary>Does it collect personal data?</summary>
+      <p>Only what is in public posts, plus the author's handle and display name. It does not collect follower lists, profile details, or private data. Use the export in line with Bluesky's terms and the privacy laws that apply to you.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../check-if-chatgpt-mentions-your-brand/">Check if ChatGPT Mentions Your Brand</a> — Sample whether major answer engines mention your brand for a buyer question.</li>
+      <li><a href="../hn-who-is-hiring-job-feed/">HN Who Is Hiring as a Job Feed</a> — Turn monthly Hacker News hiring threads into filterable job rows.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://apify.com/heyiambk/bluesky-search-monitor">Run the Bluesky Scraper &amp; Mention Monitor on the Apify Store</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on the Apify Store at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>
