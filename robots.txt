@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heyiambk.github.io/battstudio-apify-tools/sitemap.xml

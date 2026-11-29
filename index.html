@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert docs sites to Markdown for LLM and RAG | BATTStudio</title>
+  <meta name="description" content="Crawl a documentation site into clean Markdown for LLM and RAG work. Uses the sitemap and in-scope links, with optional chunks and llms.txt. $0.001 per converted page on the Apify Store; failed pages are free.">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+    }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Docs to Markdown cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On the Apify Store the Actor charges $0.001 per documentation page successfully converted to Markdown. Failed, blocked, empty and duplicate pages are free."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No API key is required to run Docs to Markdown. You start it from the Apify Store with one or more documentation URLs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the crawl include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It reads sitemap.xml when available and follows in-scope links. By default it stays on the same host and under the same path prefix, and it respects robots.txt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this promise search rankings or traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Actor converts documentation pages to Markdown for LLM and RAG use. It is not a ranking, traffic, or visibility guarantee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What other BATTStudio tools are on the Apify Store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Three related Actors are also live: AI Answer Visibility Checker, Bluesky Search and Mention Monitor, and Hacker News Who Is Hiring Jobs Parser."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand">BATTStudio</p>
+    <h1>Convert a docs site to Markdown for LLM and RAG</h1>
+    <p class="lede">Raw HTML is a poor source for retrieval: navigation, footers and chrome get mixed into the text. This Actor crawls a documentation site and returns clean Markdown, with optional chunks and an llms.txt file.</p>
+    <p>
+      <a class="cta" href="https://apify.com/heyiambk/docs-to-markdown">Run Docs to Markdown on Apify</a>
+      <a class="cta-secondary" href="https://github.com/HeyIamBK/battstudio-apify-tools">View the GitHub repo</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>$0.001 per converted page</strong> on the <a href="https://apify.com/heyiambk/docs-to-markdown">Apify Store</a>. Failed, blocked, empty and duplicate pages are free.</p>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Starts from one or more documentation URLs you provide.</li>
+      <li>Reads sitemap.xml when it can, then follows in-scope links if more pages are needed.</li>
+      <li>Stays on the same host and, by default, under the same path prefix.</li>
+      <li>Strips common navigation and footer chrome and writes Markdown.</li>
+      <li>Can emit RAG chunks and an llms.txt file.</li>
+    </ul>
+
+    <h2>A short first run</h2>
+    <p>Use a small <code>maxPages</code> value to test a site cheaply. This example matches the Actor’s own input prefill:</p>
+    <pre><code>{
+  "startUrls": [
+    "https://docs.python.org/3/tutorial/introduction.html"
+  ],
+  "maxPages": 3
+}</code></pre>
+
+    <h2>Honesty</h2>
+    <ul>
+      <li>This is a documentation converter, not a search-ranking or traffic promise.</li>
+      <li>Blocked, empty or duplicate pages are not charged.</li>
+      <li>The crawl stays on one host and, by default, under the start path. It respects robots.txt unless you turn that off.</li>
+    </ul>
+
+    <h2>Other live tools on the Apify Store</h2>
+    <ul class="tools">
+      <li><a href="https://apify.com/heyiambk/ai-answer-visibility">AI Answer Visibility Checker</a> — check whether AI answer engines mention a brand for the prompts buyers ask. $0.04 per answer check, or $0.01 if you add your own OpenRouter key. Failed or empty answers are free.</li>
+      <li><a href="https://apify.com/heyiambk/bluesky-search-monitor">Bluesky Search &amp; Mention Monitor</a> — search public Bluesky posts by keyword, hashtag or account, or monitor new mentions on a schedule. $0.001 per post. No login.</li>
+      <li><a href="https://apify.com/heyiambk/hn-who-is-hiring">Hacker News Who Is Hiring Jobs Parser</a> — turn monthly “Who is hiring?” threads into structured job rows. $0.0015 per job. Emails and usernames are left out on purpose.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>How much does Docs to Markdown cost?</summary>
+      <p>On the Apify Store the Actor charges $0.001 per documentation page successfully converted to Markdown. Failed, blocked, empty and duplicate pages are free.</p>
+    </details>
+    <details>
+      <summary>Do I need an API key?</summary>
+      <p>No API key is required to run Docs to Markdown. You start it from the Apify Store with one or more documentation URLs.</p>
+    </details>
+    <details>
+      <summary>What does the crawl include?</summary>
+      <p>It reads sitemap.xml when available and follows in-scope links. By default it stays on the same host and under the same path prefix, and it respects robots.txt.</p>
+    </details>
+    <details>
+      <summary>Does this promise search rankings or traffic?</summary>
+      <p>No. The Actor converts documentation pages to Markdown for LLM and RAG use. It is not a ranking, traffic, or visibility guarantee.</p>
+    </details>
+    <details>
+      <summary>What other BATTStudio tools are on the Apify Store?</summary>
+      <p>Three related Actors are also live: the <a href="https://apify.com/heyiambk/ai-answer-visibility">AI Answer Visibility Checker</a>, <a href="https://apify.com/heyiambk/bluesky-search-monitor">Bluesky Search &amp; Mention Monitor</a>, and <a href="https://apify.com/heyiambk/hn-who-is-hiring">Hacker News Who Is Hiring Jobs Parser</a>.</p>
+    </details>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://apify.com/heyiambk/docs-to-markdown">Run Docs to Markdown on Apify</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio tool page. Prices are as listed on the Apify Store at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>
