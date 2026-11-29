@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factory vs Trading Company: How to Tell | BATTStudio</title>
+  <meta name="description" content="How to tell a China factory from a trading company before a deposit. A checklist, plus a US$39 desk-check. Information, not a guarantee, not legal advice.">
+  <meta name="keywords" content="factory vs trading company, how to tell factory from trader, Alibaba factory or trader">
+  <link rel="canonical" href="https://heyiambk.github.io/battstudio-apify-tools/factory-vs-trading-company/">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #5c564e;
+      --line: #d8d0c4;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --accent: #8a2e16;
+      --accent-hover: #6d230f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    code, pre {
+      font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.2rem; }
+    .brand {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { color: var(--accent); }
+    .crumb {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+    }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0.7rem 0 0.8rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .cta {
+      display: inline-block;
+      margin: 0.3rem 0.6rem 0.3rem 0;
+      padding: 0.7rem 1.05rem;
+      background: var(--accent);
+      color: #fffdf8 !important;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+    }
+    .price {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .price strong { font-size: 1.25rem; }
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin: 1.4rem 0;
+    }
+    .article ol { padding-left: 1.3rem; }
+    .article ol li { margin: 0.55rem 0; }
+    .article ul { padding-left: 1.3rem; }
+    .article ul li { margin: 0.35rem 0; }
+    .tools { list-style: none; padding: 0; margin: 0; }
+    .tools li {
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 0;
+    }
+    .tools li:last-child { border-bottom: 1px solid var(--line); }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer {
+      margin: 3rem auto 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I tell from an Alibaba badge alone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A \"Verified Manufacturer\" badge, or similar, is not proof on its own. Read the verification report if you can get it, match the legal name, and treat the badge as one signal among several."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the company name has \"Factory\" or \"Trading\" in it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "English words in the name are weak evidence. The Chinese legal name and business scope, plus who appears on the contract, invoice, and bank account, are more useful."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should be on the contract before a deposit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The same Chinese legal name and unified social credit code as the company you think you are dealing with, plus written terms for inspection and for what happens to the deposit if inspection fails or the shipment is late."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Supplier Truth report a guarantee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is information, not a guarantee, not legal advice. It is a desk-check of free public sources, not a factory audit and not a substitute for a lawyer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from a factory audit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A factory audit or a third-party inspection visits the plant. Supplier Truth reads free public web sources and returns a PDF. It can help you decide whether that next step is still needed, and which questions to ask. It does not replace the visit."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <p class="brand"><a href="../">BATTStudio</a></p>
+    <nav class="crumb"><a href="../">Home</a></nav>
+    <h1>Factory vs trading company: how to tell</h1>
+    <p class="lede">Importers often want to know whether a China supplier is a factory or a trading company, because that changes who you are contracting with, whether you can inspect production, and what happens if something goes wrong. Marketplace listings blur the line. A page can say "Verified Manufacturer," show factory photos, and still be a trading desk, a related sales company, or a mix you cannot sort out from the English page alone.</p>
+    <p>
+      <a class="cta" href="https://heyiambk.gumroad.com/l/supplier-truth">Order Supplier Truth on Gumroad</a>
+      <a class="cta-secondary" href="../samples/supplier-truth-report-sample.pdf">View the free sample PDF</a>
+    </p>
+  </header>
+  <main>
+    <div class="price">
+      <p><strong>US$39 Standard</strong> for a Supplier Truth desk-check on Gumroad, with a PDF within 24 hours. Express is US$48, with a PDF within 12 hours. Information, not a guarantee, not legal advice. See the <a href="https://heyiambk.gumroad.com/l/supplier-truth">Gumroad</a> listing.</p>
+    </div>
+
+    <div class="article">
+    <p>No single public signal proves the point. Use several together, and treat anything you cannot confirm as unknown.</p>
+    <h2>Signs that often point toward a factory</h2>
+    <p>Look at the Chinese legal name and business scope (经营范围) when you can find them on a public source. Manufacturing language for the actual product (生产, 制造) is more useful than an English trading name or an English "factory" name.</p>
+    <p>An on-site verification report that names a production address and a process is stronger than a badge alone, and only if you can obtain the report and match the legal name on it to the contract. Certificates (for example product safety marks) should be issued to the same legal person you will pay.</p>
+    <p>A supplier who can talk in specifics about tooling, raw materials, capacity, and lead times, and who will allow a third-party inspection at a named plant before the balance is due, is easier to test than one who will not. Photos of process and equipment that match the product are more informative than showroom or catalog shots, and photos are still not a visit.</p>
+    <h2>Signs that often point toward a trading company</h2>
+    <p>A business scope that is mainly trade, sales, or import and export, with no manufacturing for the product, is a clear signal when you can confirm it. A wide catalog across unrelated categories can also be a clue, especially if the company cannot name the plant, or names a different legal person as the maker.</p>
+    <p>Be careful when the contract, invoice, or bank account is in a different name from the listing. Be careful when inspection is offered only at a showroom, or is refused. "I will check with the factory" is normal for a trader; it can also appear at a sales office of a real manufacturer. Either way, you want the maker's legal name in writing.</p>
+    <h2>Signals that do not settle it</h2>
+    <p>English words in the company name (Factory, Trading, Engineering, Technology, Industry) are weak evidence. A famous brand in the name can belong to a different legal person from the listed group. Staff counts and floor area on a listing are claims until a second source or a visit supports them. "Export experience" is not the same as years on that platform. A site-wide Trade Assurance footer is not the same as a supplier-specific badge. Alibaba's own generated overview text is page copy, not an independent audit.</p>
+    <p>The free <a href="https://heyiambk.gumroad.com/l/supplier-truth">Supplier Truth</a> sample report walks through a public listing that uses a well-known brand in its company name while showing a different unified social credit code from the listed parent. The relationship between those two legal names was marked unknown, because it was not shown in the free sources opened for that sample. Do not guess a corporate family tree from a storefront title.</p>
+    <h2>Questions worth asking before a deposit</h2>
+    <p>Will the contract, invoice, and bank account use the same Chinese legal name and unified social credit code as the listing? Where will the goods be made, and can an inspector you appoint see that place before you pay the balance? If the goods will carry a famous brand, can the seller show written authorization from the brand's legal entity, in the same name as the contract? What happens to the deposit if inspection fails or the shipment is late, and which written terms cover that?</p>
+    <h2>A structured desk-check, if you want one</h2>
+    <p>BATTStudio's <a href="https://heyiambk.gumroad.com/l/supplier-truth">Supplier Truth</a> report desk-checks a public Alibaba, 1688, or Made-in-China listing against free public sources and includes factory versus trading-company signals, a red-flag checklist, and five questions to ask before a deposit. Standard is US$39, with a PDF within 24 hours. Express is US$48 (the suggested price at checkout on the same product), with a PDF within 12 hours. A free sample is here: <a href="../samples/supplier-truth-report-sample.pdf">https://heyiambk.github.io/battstudio-apify-tools/samples/supplier-truth-report-sample.pdf</a></p>
+    <p class="disclaimer">This is information, not a guarantee, not legal advice. It is compiled from free public web sources. It is not a guarantee of a supplier's honesty, product quality, delivery, or ability to perform a contract. It is not legal, financial, or professional due-diligence advice, and it is not a substitute for an official registry extract, a factory audit, or a lawyer. Facts can be wrong, out of date, or incomplete. Anything that cannot be confirmed is marked unknown. No paid data sources are used.</p>
+    <p>Order Supplier Truth on Gumroad: <a href="https://heyiambk.gumroad.com/l/supplier-truth">https://heyiambk.gumroad.com/l/supplier-truth</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Can I tell from an Alibaba badge alone?</summary>
+      <p>No. A "Verified Manufacturer" badge, or similar, is not proof on its own. Read the verification report if you can get it, match the legal name, and treat the badge as one signal among several.</p>
+    </details>
+    <details>
+      <summary>What if the company name has "Factory" or "Trading" in it?</summary>
+      <p>English words in the name are weak evidence. The Chinese legal name and business scope, plus who appears on the contract, invoice, and bank account, are more useful.</p>
+    </details>
+    <details>
+      <summary>What should be on the contract before a deposit?</summary>
+      <p>The same Chinese legal name and unified social credit code as the company you think you are dealing with, plus written terms for inspection and for what happens to the deposit if inspection fails or the shipment is late.</p>
+    </details>
+    <details>
+      <summary>Is the Supplier Truth report a guarantee?</summary>
+      <p>No. This is information, not a guarantee, not legal advice. It is a desk-check of free public sources, not a factory audit and not a substitute for a lawyer.</p>
+    </details>
+    <details>
+      <summary>How is this different from a factory audit?</summary>
+      <p>A factory audit or a third-party inspection visits the plant. <a href="https://heyiambk.gumroad.com/l/supplier-truth">Supplier Truth</a> reads free public web sources and returns a PDF. It can help you decide whether that next step is still needed, and which questions to ask. It does not replace the visit.</p>
+    </details>
+
+    <h2>Related use cases</h2>
+    <ul class="tools">
+      <li><a href="../check-china-supplier-before-deposit/">Check a China Supplier Before a Deposit</a> — A US$39 desk-check of a public Alibaba, 1688, or Made-in-China listing, returned as a PDF.</li>
+    </ul>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://heyiambk.gumroad.com/l/supplier-truth">Order Supplier Truth on Gumroad</a>
+      <a class="cta-secondary" href="../">Back to the homepage</a>
+    </p>
+  </main>
+  <footer>
+    <p>A BATTStudio use-case page. Prices are as listed on Gumroad at the time of publication. No email signup.</p>
+  </footer>
+</body>
+</html>
